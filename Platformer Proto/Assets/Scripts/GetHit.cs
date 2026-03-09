@@ -62,7 +62,9 @@ public class GetHit : MonoBehaviour
         hurt = true;
         playerMovementScript.playerStats.canMove = false;
         playerMovementScript.soundManager.PlayHitSound();
+        playerMovementScript.playerStats.health--;
         StartCoroutine("Recover");
+        Debug.Log("GOT HIT: Health: " + playerMovementScript.playerStats.health);
     }
     private IEnumerator Recover()
     {
@@ -71,3 +73,4 @@ public class GetHit : MonoBehaviour
         playerMovementScript.playerStats.canMove = true;
     }
 }
+
